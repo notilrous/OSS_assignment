@@ -39,6 +39,7 @@ new_x = [
 ]
 new_pred = knn.predict(new_x)
 
+
 #실행문
 if __name__ == "__main__":
     print("데이터셋 확인")
@@ -62,3 +63,12 @@ if __name__ == "__main__":
     print(f"새로운 데이터에 대한 예측: {new_pred}")
     for i, p in enumerate(new_pred):
         print(f"새로운 데이터 {i+1} 예측된 클래스 이름: {target_names[p]}")
+    print("-------------------------------------------------------------------------")
+    print("파라메터 변경실험")
+    for i in range(1,20,2):
+        knn_new = KNeighborsClassifier(n_neighbors=i)
+        knn_new.fit(X_train, y_train)
+        #테스트 데이터로 예측하고 정확도 계산
+        y_pred = knn_new.predict(X_test)
+        scores = metrics.accuracy_score(y_test, y_pred)
+        print(f"KNN 모델의 정확도 (k={i}): {scores:.4f}")
